@@ -20,6 +20,7 @@ The objectives are to:
 - Assess potential energy efficiency opportunities.
 - Estimate potential energy and financial savings under an illustrative improvement scenario.
 - Develop practical energy management recommendations.
+- Demonstrate reproducible data validation and quality control using Python.
 
 ## 3. Project Scope
 
@@ -58,7 +59,9 @@ The analysis follows these stages:
 5. **Cost analysis:** Estimation of monthly and annual electricity and diesel expenditure using illustrative energy prices.
 6. **Trend analysis and visualisation:** Comparison of monthly and annual consumption, energy intensity and expenditure.
 7. **Efficiency assessment:** Identification of potential operational improvement areas and development of an illustrative energy-saving scenario.
-8. **Recommendations:** Development of practical energy management measures based on the analytical findings.
+8. **Automated validation:** Development of a Python script to independently check dataset structure, completeness, date consistency, positive measurements and energy balance calculations.
+9. **AI-assisted development and quality control:** Use of GitHub Copilot to assist with validation script development, followed by human review and independent testing.
+10. **Recommendations:** Development of practical energy management measures based on the analytical findings.
 
 ## 6. Key Findings
 
@@ -74,7 +77,7 @@ The synthetic dataset produced the following results:
 
 A hypothetical improvement scenario assumed an 8% reduction in electricity consumption and a 10% reduction in diesel consumption.
 
-The resulting estimates were:
+The resulting estimated annual savings were:
 
 | Indicator | Estimated annual savings |
 |---|---:|
@@ -100,9 +103,37 @@ The analysis includes checks for:
 - Successful export and re-import of the processed dataset.
 - Reproducibility through restarting the notebook and running all cells.
 
-The exported dataset contains 24 records and 17 columns, with no missing values or duplicate dates.
+An additional validation script, `scripts/validate_dataset.py`, independently checks:
 
-## 8. Limitations
+- Required dataset columns.
+- The expected 24 monthly records.
+- Valid, unique and sequential dates from January 2024 to December 2025.
+- Missing values.
+- Positive and finite numeric measurements.
+- Consistency of total energy input with electricity and diesel energy input.
+
+The script was tested against the original dataset and a temporary dataset containing a deliberately incorrect energy balance. It successfully detected the introduced error.
+
+The original exported dataset contains 24 records and 17 columns, with no missing values or duplicate dates.
+
+## 8. AI-Assisted Development and Quality Control
+
+GitHub Copilot Chat was used to assist with developing the independent Python dataset validation script.
+
+The generated code was reviewed, improved and tested rather than accepted without verification.
+
+The quality-control process included:
+
+- Reviewing the proposed code and its assumptions.
+- Checking the validation logic against the actual dataset.
+- Running the script against the original dataset.
+- Introducing a controlled calculation error to test error detection.
+- Confirming that the script reported the expected failure.
+- Removing the temporary test dataset and revalidating the original data.
+
+Further details are documented in `docs/AI_USAGE.md`.
+
+## 9. Limitations
 
 - The dataset is synthetic and does not represent actual facility measurements.
 - Energy prices and fuel conversion assumptions are illustrative.
@@ -113,10 +144,10 @@ The exported dataset contains 24 records and 17 columns, with no missing values 
 
 The findings should therefore be treated as an analytical demonstration rather than a formal industrial energy audit.
 
-## 9. Repository Structure
+## 10. Repository Structure
 
 ```text
-project-2-industrial-energy-analysis/
+industrial-energy-consumption-efficiency-analysis/
 │
 ├── data/
 │   └── industrial_energy_dataset.csv
@@ -125,23 +156,73 @@ project-2-industrial-energy-analysis/
 │   └── industrial_energy_analysis.ipynb
 │
 ├── scripts/
+│   └── validate_dataset.py
 │
 ├── docs/
+│   └── AI_USAGE.md
 │
 ├── README.md
+├── requirements.txt
 └── .gitignore
 ```
 
-## 10. How to Run the Project
+## 11. How to Run the Project
 
-1. Clone or download the repository.
-2. Create and activate a Python virtual environment.
-3. Install the required dependencies.
-4. Open the Jupyter Notebook in Visual Studio Code or Jupyter.
-5. Select the appropriate Python environment.
-6. Restart the kernel and run all notebook cells.
+### Prerequisites
 
-## 11. Future Improvements
+- Python 3.14
+- Git
+- Visual Studio Code or Jupyter Notebook
+
+### Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Gideon-44/industrial-energy-consumption-efficiency-analysis.git
+```
+
+Navigate into the project folder:
+
+```bash
+cd industrial-energy-consumption-efficiency-analysis
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run the analysis
+
+Open `notebooks/industrial_energy_analysis.ipynb` in Visual Studio Code or Jupyter Notebook.
+
+Select the project Python environment, restart the kernel and run all cells.
+
+### Run dataset validation
+
+From the project root, execute:
+
+```bash
+python scripts/validate_dataset.py
+```
+
+The script prints individual PASS or FAIL messages and returns a non-zero exit status if any validation check fails.
+
+## 12. Future Improvements
 
 Potential extensions include:
 
@@ -152,6 +233,10 @@ Potential extensions include:
 - Evaluating energy-saving investment costs and payback periods.
 - Developing an interactive energy performance dashboard.
 
-## 12. Project Status
+## 13. Project Status
 
-**Analytical work completed.** Final documentation, quality assurance and GitHub publication are in progress.
+**Completed and published.**
+
+The project includes a reproducible synthetic dataset, industrial energy analysis notebook, automated data validation script, AI-assisted development documentation and GitHub repository.
+
+All notebook cells were executed successfully, and the original exported dataset passed all automated validation checks.
